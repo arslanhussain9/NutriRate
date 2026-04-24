@@ -22,48 +22,34 @@ app.use(express.json());
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 
-// Expanded Mock Database of Ingredients (for analysis rules)
-const ingredientDB = {
-    'sugar': { riskLevel: 'Medium', riskScore: -1, effect: 'High Sugar Detected', riskFor: ['diabetes'] },
-    'sucrose': { riskLevel: 'Medium', riskScore: -1, effect: 'Added Sugar', riskFor: ['diabetes'] },
-    'corn syrup': { riskLevel: 'High', riskScore: -1.5, effect: 'High Fructose Corn Syrup', riskFor: ['diabetes'] },
-    'palm oil': { riskLevel: 'Medium', riskScore: -1, effect: 'Saturated Fats', riskFor: ['heart_disease', 'high_bp'] },
-    'oil': { riskLevel: 'Medium', riskScore: -0.5, effect: 'Added Fats', riskFor: [] },
-    'msg': { riskLevel: 'High', riskScore: -1.5, effect: 'Contains MSG', riskFor: ['high_bp'] },
-    'sodium': { riskLevel: 'High', riskScore: -1, effect: 'High Sodium', riskFor: ['high_bp', 'heart_disease'] },
-    'salt': { riskLevel: 'Medium', riskScore: -0.5, effect: 'Contains Salt', riskFor: ['high_bp'] },
-    'peanut': { riskLevel: 'Medium', riskScore: 0, effect: 'Contains Peanuts', riskFor: ['allergy_nuts'] },
-    'almond': { riskLevel: 'Low', riskScore: +1, effect: 'Healthy Nuts', riskFor: ['allergy_nuts'] },
-    'oats': { riskLevel: 'Low', riskScore: +1, effect: 'Healthy Fiber', riskFor: [] },
-    'cocoa': { riskLevel: 'Low', riskScore: +1, effect: 'Antioxidants', riskFor: [] },
-    'artificial color': { riskLevel: 'Medium', riskScore: -1, effect: 'Artificial Colors', riskFor: [] },
-    'color': { riskLevel: 'Low', riskScore: -0.5, effect: 'Added Colors', riskFor: [] },
-    'flavor': { riskLevel: 'Low', riskScore: -0.5, effect: 'Artificial Flavors', riskFor: [] },
-    'wheat': { riskLevel: 'Low', riskScore: +0.5, effect: 'Contains Gluten', riskFor: [] },
-    'flour': { riskLevel: 'Low', riskScore: 0, effect: 'Carbohydrates', riskFor: ['diabetes'] },
-    'milk': { riskLevel: 'Low', riskScore: +0.5, effect: 'Contains Dairy', riskFor: [] },
-    'water': { riskLevel: 'Low', riskScore: 0, effect: 'Base Ingredient', riskFor: [] },
-    'acid': { riskLevel: 'Medium', riskScore: -0.5, effect: 'Acidity Regulator', riskFor: [] },
-    'preservative': { riskLevel: 'Medium', riskScore: -1, effect: 'Contains Preservatives', riskFor: [] }
-};
+const Ingredient = require('./models/Ingredient');
 
-function processIngredients(ingredientText, familyProfiles = []) {
+async function processIngredients(ingredientText, familyProfiles = []) {
     const lowerIngredients = ingredientText.toLowerCase();
     const found = [];
     const warnings = [];
     let baseScore = 5;
 
-    for (const [key, value] of Object.entries(ingredientDB)) {
-        if (lowerIngredients.includes(key)) {
-            found.push({ name: key, ...value });
-            baseScore += value.riskScore;
+    // Fetch all ingredients from MongoDB instead of the hardcoded JS object
+    const allIngredients = await Ingredient.find({});
+
+    for (const ingredient of allIngredients) {
+        if (lowerIngredients.includes(ingredient.name)) {
+            found.push({
+                name: ingredient.name,
+                riskLevel: ingredient.riskLevel,
+                riskScore: ingredient.riskScore,
+                effect: ingredient.effect,
+                riskFor: ingredient.riskFor
+            });
+            baseScore += ingredient.riskScore;
 
             // Check against family profiles
-            if (value.riskFor && value.riskFor.length > 0) {
+            if (ingredient.riskFor && ingredient.riskFor.length > 0) {
                 familyProfiles.forEach(profile => {
-                    if (value.riskFor.includes(profile.condition)) {
+                    if (ingredient.riskFor.includes(profile.condition)) {
                         warnings.push({
-                            alert: `Warning: ${key.toUpperCase()} detected!`,
+                            alert: `Warning: ${ingredient.name.toUpperCase()} detected!`,
                             profile: `Not safe for ${profile.name} (${profile.condition.replace('_', ' ')})`
                         });
                         // Deduct extra points for family risk
@@ -140,7 +126,7 @@ app.post('/api/analyze/image', upload.single('image'), async (req, res) => {
         const text = apiResult.responses[0]?.fullTextAnnotation?.text || "";
         console.log("Cloud Vision Extracted Text:", text);
         
-        const result = processIngredients(text, familyProfiles);
+        const result = await processIngredients(text, familyProfiles);
         result.message = 'Image analyzed successfully using Google Cloud Vision API.';
         result.extractedText = text;
         

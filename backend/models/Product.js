@@ -14,6 +14,12 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    ingredients: [{
+        type: String
+    }],
+    nutrition: {
+        type: mongoose.Schema.Types.Mixed
+    },
     ingredientsAnalyzed: [{
         name: String,
         riskLevel: String,

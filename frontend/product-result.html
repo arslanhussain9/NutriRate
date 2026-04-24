@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriRate AI | Product Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+                <span>NutriRate <span class="text-primary">AI</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="">Home</a></li>
+                <li><a href="scan.html" class="">Scan Product</a></li>
+                <li><a href="ingredient-scan.html" class="">Ingredient Scan</a></li>
+                <li><a href="family-profile.html" class="">Family Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="dark-section" style="padding: 160px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 class="text-white" style="font-size: 3.5rem;">Analysis Result</h1>
+        </div>
+    </header>
+
+    <section class="light-section" style="min-height: 50vh; padding: 100px 0;">
+        <div class="container">
+            <div class="dashboard-card" style="max-width: 800px; margin: 0 auto; padding: 40px;" id="result-container">
+                <!-- Javascript will inject the results here -->
+                <div class="text-center" style="padding: 50px;">
+                    <i class="fa-solid fa-spinner fa-spin text-primary" style="font-size: 3rem;"></i>
+                    <p class="mt-3 text-muted">Loading results...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="./js/app.js"></script>
+</body>
+</html>

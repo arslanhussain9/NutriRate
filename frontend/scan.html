@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriRate AI | Scan Product</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+                <span>NutriRate <span class="text-primary">AI</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="">Home</a></li>
+                <li><a href="scan.html" class="active">Scan Product</a></li>
+                <li><a href="ingredient-scan.html" class="">Ingredient Scan</a></li>
+                <li><a href="family-profile.html" class="">Family Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="dark-section" style="padding: 160px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 class="text-white" style="font-size: 3.5rem;">Scan Product</h1>
+            <p class="text-muted mt-3">Upload a barcode or front product image to get started.</p>
+        </div>
+    </header>
+
+    <section class="light-section" style="min-height: 50vh; padding: 100px 0;">
+        <div class="container">
+            <div class="dashboard-card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h3 class="mb-4">Option 1: Scan Barcode</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 40px;">
+                    <input type="text" id="barcode-input" placeholder="Enter barcode (e.g. 123456789)" style="flex: 1; padding: 12px; border: 1px solid var(--border-light); border-radius: 8px; font-family: var(--font-main);">
+                    <button id="search-db-btn" class="btn btn-primary btn-round">Search DB</button>
+                </div>
+
+                <hr style="border-top: 1px solid var(--border-light); margin: 30px 0;">
+
+                <h3 class="mb-4">Option 2: Front Product Image</h3>
+                <div class="scanner-frame mx-auto mb-4" id="drop-zone" style="border: 2px dashed var(--primary); padding: 50px; border-radius: 20px; background: var(--bg-light-alt); cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s;">
+                    <input type="file" id="file-input" accept="image/*" style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; z-index: 10;">
+                    <div id="upload-prompt">
+                        <i class="fa-solid fa-cloud-arrow-up text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>Click to Upload Image</h4>
+                        <p class="text-muted-light mt-2">Supports Front Product Image</p>
+                    </div>
+                    <img id="image-preview" class="hidden" style="max-width:100%; max-height:200px; margin:0 auto; display:block; position: relative; z-index: 5;">
+                </div>
+
+                <button id="analyze-btn" class="btn btn-primary w-100 btn-round hidden">Analyze Image</button>
+
+                <div id="loading-spinner" class="hidden text-center mt-4">
+                    <i class="fa-solid fa-spinner fa-spin text-primary" style="font-size: 2rem;"></i>
+                    <p class="mt-2 text-muted" id="spinner-text">Processing...</p>
+                </div>
+
+                <div class="text-center mt-5" id="fallback-prompt">
+                    <p class="text-muted-light mb-3">Not found in database?</p>
+                    <a href="ingredient-scan.html" class="btn btn-outline btn-round">Try Ingredient Scan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="./js/app.js"></script>
+</body>
+</html>
